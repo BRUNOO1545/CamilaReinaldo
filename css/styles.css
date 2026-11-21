@@ -42,6 +42,21 @@
     background: var(--color-scrollbar-thumb-hover);
 }
 
+/* fonts */
+.font-title {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+}
+
+.font-text {
+    font-family: "Cormorant", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+}
+
 body {
     margin-top: 84px;
     background-color: var(--color-background);
@@ -95,14 +110,35 @@ body {
     min-height: 512px;
     border-radius: 12px;
     display: flex;
-    flex-direction: row;
-    align-content: center;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     flex-wrap: nowrap;
 }
 
-.about-container img {
+.about-container h1 {
+    color: var(--color-text);
+    margin-bottom: 18px;
+}
+
+.about-container .about-container-data {
+    margin: 12px;
+    padding: 8px;
+    overflow: hidden;
+    position: relative;
+    width: auto;
+    height: auto;
+    min-height: 512px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+}
+
+.about-container .about-container-data img {
     display: block;
     width: 380px;
     height: auto;
@@ -118,6 +154,10 @@ body {
     mask-composite: intersect;
 }
 
-.about-container h1, h2 {
+.about-container .about-container-data h2 {
+    color: var(--color-text);
+}
+
+.about-container .about-container-data h3 {
     color: var(--color-text);
 }
