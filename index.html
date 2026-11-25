@@ -47,24 +47,68 @@
         
         <div class="container-list">
             <div class="container-item">
-                <div class="item" col1></div>
-                <div class="item" col2></div>
-                <div class="item" col3></div>
-                <div class="item" col4></div>
-                <div class="item" col5></div>
-                <div class="item" col6></div>
+                <div class="item">
+                    <img src="./content/img/item1.png">
+                </div>
 
-                <div class="item" col1></div>
-                <div class="item" col2></div>
-                <div class="item" col3></div>
-                <div class="item" col4></div>
-                <div class="item" col5></div>
-                <div class="item" col6></div>
+                <div class="item">
+                    <img src="./content/img/item2.png">
+                </div>
+                
+                <div class="item">
+                    <img src="./content/img/item3.png">
+                </div>
+
+                <div class="item">
+                    <img src="./content/img/item4.png">
+                </div>
+
+                <div class="item">
+                    <img src="./content/img/item5.jpg">
+                </div>
+                
+                <div class="item">
+                    <img src="./content/img/item6.jpg">
+                </div>
             </div>
         </div>
 
         <footer class="main-footer">
             <div></div>
         </footer>
+
+        <script>
+            // duplicate list for images
+            const imagelist = document.querySelector('.container-item');
+            const itemList = [...imagelist.children];
+            const listWidth = imagelist.getBoundingClientRect().width;
+            imagelist.style.setProperty('--set-width', listWidth + 'px');
+
+            function buildCopies() {
+                imagelist.querySelectorAll('[data-clone]').forEach(c => c.remove());
+
+                const totalCopies = Math.ceil(window.innerWidth / listWidth);
+                const currentWidth = imagelist.querySelectorAll('[data-clone]').length / itemList.length;
+
+                if (currentWidth == totalCopies) return;
+
+                for (let i = 0; i < totalCopies; i++) {
+                    itemList.forEach(item => {
+                        const clone = item.cloneNode(true);
+                        clone.setAttribute('aria-hidden', 'true');
+                        clone.dataset.clone = '';
+                        imagelist.appendChild(clone);
+                    });
+                }
+            }
+
+            buildCopies();
+
+            let timeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(timeout);
+                timeout = setTimeout(buildCopies, 150);
+            });
+        </script>
     </body>
 </html>
