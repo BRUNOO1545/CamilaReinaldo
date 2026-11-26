@@ -8,9 +8,10 @@
 
 :root {
     --color-text: #FFF;
+    --color-text-slogan: #bf333c;
+    --color-text-shadow: #000000;
     --color-background: #faebd7;
     --color-background-alt: #111154;
-    --color-background-alt2: #86242A;
     --color: #c59c00;
     --color-background-nav: #0F0F0F;
     --color-background-container: #0F0F0F;
@@ -46,15 +47,51 @@
     background: var(--color-scrollbar-thumb-hover);
 }
 
+/* properties */
+@property --pos {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 50%;
+}
+
 /* animation */
 @keyframes item-inline-scroll {
     from { transform: translateX(0); }
     to { transform: translateX(calc(-1 * var(--set-width))); }
 }
 
-/* Screen width */
-@media screen {
-    
+@keyframes scroll-down {
+    0% { transform: translateY(-8px); }
+    25% { transform: translateY(16px); }
+    100% { transform: translateY(-8px); }
+}
+
+@keyframes compare-intro {
+    0%   { --pos: 0%; }
+    50%  { --pos: 100%; }
+    100% { --pos: 50%; }
+}
+
+/* small creens */
+@media (max-width: 850px) {
+    .nav-menu-container {
+        display: none;
+    }
+
+    .nav-menu-hamburger {
+        display: block;
+    }
+}
+
+/* big screens */
+@media (min-width: 850px) {
+    .nav-menu-container {
+        display: flex;
+    }
+
+    .nav-menu-hamburger {
+        display: none;
+    }
 }
 
 /* fonts */
@@ -85,9 +122,15 @@
     font-weight: 500;
     font-style: normal;
 }
+.font-aslogan {
+    font-family: "Dancing Script", cursive;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+}
 
 body {
-    margin-top: 84px;
+    /* margin-top: 84px; */
     background-color: var(--color-background);
 }
 
@@ -116,7 +159,6 @@ body {
 }
 
 .nav-menu-container {
-    display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: center;
@@ -140,29 +182,180 @@ body {
     color: var(--color-text);
 }
 
+.nav-menu-hamburger {
+    margin-right: 12px;
+    padding: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: scale 0.5s;
+}
+
+.nav-menu-hamburger:hover {
+    scale: 1.1;
+}
+
+.nav-menu-hamburger img {
+    width: 28px;
+    height: 28px;
+}
+
 /* first container */
 .first-container {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     width: 100%;
-    height: 91dvh;
+    height: 100dvh;
     background-color: var(--color-background);
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    /* border-radius: 0 0 24px 24px; */
 }
 
-/* divisor */
-.container-divisor {
+.first-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.80), transparent 40%);
+}
+
+.background-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.first-container-title {
+    position: relative;
+    bottom: 64px;
+    left: 24px;
+    color: var(--color-text);
+}
+
+.first-container-slogan {
+    position: relative;
+    bottom: 64px;
+    left: 24px;
+    color: var(--color-text-slogan);
+    text-shadow: 2px 2px 4px var(--color-text-shadow);
+}
+
+.down-arrow {
+    position: relative;
+    bottom: 24px;
+    text-decoration: none;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    color: var(--color-text);
+    animation: scroll-down 2s infinite;
+}
+
+.down-arrow img {
+    width: 64px;
+    height: auto;
+}
+
+/* compare */
+.container-compare {
     display: flex;
     width: 100%;
-    height: 500px;
+    min-height: 500px;
 }
 
-.container-divisor .content {
+.compare-box {
+    --pos: 50%;
     position: relative;
+    width: min(100%, 500px);
+    aspect-ratio: 4 / 5;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+    isolation: isolate;
 }
 
-.container-divisor .content img {
-    width: 512px;
-    height: 512px;
+.compare-box.play {
+    animation: compare-intro 2s ease-in-out 0.1s 1 backwards;
+}
+
+.compare-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+}
+
+.compare-top {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.compare-label {
+    position: absolute;
+    bottom: 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.compare-label-left { right: 16px; }
+.compare-label-right { left: 16px; }
+
+.compare-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 4px;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 10px 0 15px -13px var(--color-text-shadow);
+    pointer-events: none;
+}
+
+.compare-handle::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 64px;
+    height: 64px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: url("../content/img/ui_slider.svg") center / cover no-repeat white;
+    box-shadow: 0 0 20px 1px var(--color-text-shadow);
+}
+
+.compare-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: col-resize;
+    touch-action: pan-y;
 }
 
 /* abaut */
@@ -174,7 +367,7 @@ body {
     width: auto;
     height: auto;
     min-height: 512px;
-    border-radius: 24px 24px 0 0;
+    border-radius: 0 0 24px 24px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -240,6 +433,7 @@ body {
     justify-content: flex-start;
     align-items: center;
     animation: item-inline-scroll 40s linear infinite;
+    will-change: transform;
 }
 
 .container-item:hover {

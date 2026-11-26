@@ -15,29 +15,49 @@
         <nav class="nav-main">
             <h1 class="nav-menu-name font-name">Camila Reinaldo</h1>
             <ul class="nav-menu-container font-text-alt">
-                <li><a href="#">INICIO</a></li>
+                <li><a href="#home">INICIO</a></li>
                 <li><a href="#about-me">SOBRE MI</a></li>
-                <li><a href="#">GALERIA</a></li>
-                <li><a href="#">CONTACTO</a></li>
+                <li><a href="#galery">GALERIA</a></li>
+                <li><a href="#contact">CONTACTO</a></li>
             </ul>
+            <button class="nav-menu-hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+                <img src="./content/img/ui_hamburger.svg" alt="">
+            </button>
         </nav>
 
-        <div class="first-container">
-            <h1 class="first-container-title font-name">Camila Reinaldo</h1>
+        <div class="first-container" id="home">
+            <video class="background-video" autoplay muted loop playsinline preload="metadata" poster="">
+                <source src="./content/video/background.webm" type="video/webm">
+                <source src="./content/video/background.mp4" type="video/mp4">
+            </video>
+
+            <h1 class="first-container-title font-name">Titulo</h1>
+            <h1 class="first-container-slogan font-slogan">Soli Deo Gloria</h1>
+
+            <a class="down-arrow" href="#about-me">
+                <img src="./content/img/ui_down.svg" alt="">
+            </a>
         </div>
 
-        <div class="container-divisor">
-            <div class="content">
-                <img src="./content/img/side_a.jpeg" sidea alt="Side A">
-                <span id="divisor"></span>
-                <img src="./content/img/side_b.jpeg" sideb alt="Side B">
+        <div class="container-compare">
+            <div class="compare-box">
+                <img class="compare-img" src="./content/img/side_a.jpeg" sidea alt="Side A">
+                <span class="compare-label compare-label-left font-text">Foto</span>
+
+                <div class="compare-top">
+                    <img class="compare-img" src="./content/img/side_b.jpeg" sidea alt="Side B">
+                    <span class="compare-label compare-label-right font-text">Referencia</span>
+                </div>
+
+                <div class="compare-handle"></div>
+                <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y despues">
             </div>
         </div>
-
+        
         <div class="about-container" id="about-me">
             <h1 class="font-text">Sobre Mí</h1>
             <div class="about-container-data">
-                <img src="./content/img/about.png" alt="About">
+                <img src="./content/img/about.webp" alt="About">
                 <div class="metadata">
                     <h1 class="font-title">Biografia</h1>
                     <h2 class="font-text">Camila Reinaldo (nacida en La Plata, Buenos Aires) es fotógrafa, artista visual y diseñadora. Actualmente estudia Diseño de Imagen y Sonido en la Universidad de Buenos Aires (UBA), donde continúa desarrollando su mirada estética y narrativa.<br><br>Desde los 16 años encontró en la fotografía una forma de expresar emociones, ideas y mundos interiores. Con curiosidad y determinación comenzó a investigar y perfeccionar su técnica de manera autodidacta, dedicando horas a observar, aprender y experimentar. A los 18 años ganó uno de sus primeros concursos de fotografía, experiencia que reforzó su vocación artística.<br><br>Su trabajo se acerca a la fotografía pictórica, un espacio donde la fotografía dialoga con la pintura y el cine. La pintura ocupa un lugar fundamental en su sensibilidad visual, inspirando su forma de trabajar la luz, el color y la composición.<br><br>Impulsada por una profunda pasión por el arte de la imagen, su recorrido está marcado por el estudio, la exploración creativa y una búsqueda constante de belleza, sensibilidad y excelencia en cada obra.</h2>
@@ -48,27 +68,27 @@
         <div class="container-list">
             <div class="container-item">
                 <div class="item">
-                    <img src="./content/img/item1.png">
+                    <img src="./content/img/item1.webp" alt="item 1" loading="lazy" decoding="async">
                 </div>
 
                 <div class="item">
-                    <img src="./content/img/item2.png">
+                    <img src="./content/img/item2.webp" alt="item 2" loading="lazy" decoding="async">
                 </div>
                 
                 <div class="item">
-                    <img src="./content/img/item3.png">
+                    <img src="./content/img/item3.webp" alt="item 3" loading="lazy" decoding="async">
                 </div>
 
                 <div class="item">
-                    <img src="./content/img/item4.png">
+                    <img src="./content/img/item4.webp" alt="item 4" loading="lazy" decoding="async">
                 </div>
 
                 <div class="item">
-                    <img src="./content/img/item5.jpg">
+                    <img src="./content/img/item5.webp" alt="item 5" loading="lazy" decoding="async">
                 </div>
                 
                 <div class="item">
-                    <img src="./content/img/item6.jpg">
+                    <img src="./content/img/item6.webp" alt="item 6" loading="lazy" decoding="async">
                 </div>
             </div>
         </div>
@@ -108,6 +128,29 @@
             window.addEventListener('resize', () => {
                 clearTimeout(timeout);
                 timeout = setTimeout(buildCopies, 150);
+            });
+
+            // video autopause
+            const backgroundvideo = document.querySelector('.background-video');
+            new IntersectionObserver(([e]) => e.isIntersecting ? backgroundvideo.play() : backgroundvideo.pause()).observe(backgroundvideo);
+
+            // before / after slider
+            document.querySelectorAll('.compare-box').forEach(box => {
+                const range = box.querySelector('.compare-range');
+
+                range.addEventListener('input', () => {
+                    box.classList.remove('play');
+                     box.style.setProperty('--pos', range.value + '%');
+                });
+                
+                const introanim = new IntersectionObserver(([e]) => {
+                    if (!e.isIntersecting) return;
+
+                    box.classList.add('play');
+                    introanim.disconnect();
+                }, { threshold: 0.4 });
+
+                introanim.observe(box);
             });
         </script>
     </body>
