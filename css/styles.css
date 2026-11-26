@@ -340,12 +340,12 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 64px;
-    height: 64px;
+    width: 44px;
+    height: 44px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
     background: url("../content/img/ui_slider.svg") center / cover no-repeat white;
-    box-shadow: 0 0 20px 1px var(--color-text-shadow);
+    box-shadow: 0 0 15px 1px var(--color-text-shadow);
 }
 
 .compare-range {
