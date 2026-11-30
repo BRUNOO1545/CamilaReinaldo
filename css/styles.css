@@ -134,6 +134,11 @@
         position: relative;
         margin-left: 8px;
     }
+
+    .first-container-title {
+        font-size: 3rem;
+        max-width: 450px;
+    }
 }
 
 /* big screens */
@@ -181,13 +186,18 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.80), transparent 40%);
+        background: linear-gradient(to right, rgba(0, -1, 0, 1.8), transparent 60%);
     }
     
     .first-container-data {
         position: relative;
         bottom: 64px;
         left: 24px;
+    }
+
+    .first-container-title {
+        font-size: 6.8rem;
+        max-width: 700px;
     }
 }
 
@@ -219,11 +229,18 @@
     font-weight: 500;
     font-style: normal;
 }
+
 .font-aslogan {
     font-family: "Dancing Script", cursive;
     font-optical-sizing: auto;
     font-weight: 500;
     font-style: normal;
+}
+
+.font-intro {
+    font-family: "Crimson Text", serif;
+    font-weight: 600;
+    font-style: italic;
 }
 
 body {
@@ -741,7 +758,7 @@ body {
 /* footer */
 .main-footer {
     width: 100%;
-    min-height: 256px;
+    min-height: 380px;
     height: auto;
     background-color: var(--color-background-container);
     display: flex;
@@ -751,7 +768,7 @@ body {
 }
 
 .footer-name {
-    font-size: 2rem !important;
+    font-size: 2.9rem !important;
 }
 
 .footer-options {
