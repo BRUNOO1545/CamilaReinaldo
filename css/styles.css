@@ -136,7 +136,7 @@
     }
 
     .first-container-title {
-        font-size: 3rem;
+        font-size: 2rem;
         max-width: 450px;
     }
 }
@@ -426,6 +426,12 @@ body {
 .down-arrow img {
     width: 32px;
     height: auto;
+}
+
+.first-container marquee {
+    color: black;
+    background-color: white;
+    padding: 8px;
 }
 
 /* compare */
