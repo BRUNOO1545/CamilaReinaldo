@@ -796,13 +796,22 @@ body {
     background-color: var(--color-background);
 }
 
-.container-buttonpad[gradient] {
+.container-buttonpad[gradient_in] {
     position: absolute;
     left: calc(20% + 32px);
     width: 20%;
     height: inherit;
     z-index: 99;
     background: linear-gradient(to right, var(--color-background), transparent 60%);
+}
+
+.container-buttonpad[gradient_out] {
+    position: absolute;
+    right: 0;
+    width: 5%;
+    height: inherit;
+    z-index: 99;
+    background: linear-gradient(to left, var(--color-background), transparent 60%);
 }
 
 .container-buttonpad a {
