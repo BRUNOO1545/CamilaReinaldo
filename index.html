@@ -140,41 +140,50 @@
         
         <div class="container-list" id="work">
             <div class="container-buttonpad">
-                <h1 class="font-text-alt">Texo de ejemplo</h1>
+                <h1 class="font-title">Proyectos y trabajos</h1>
+                <h2 class="font-text">Proyectos y trabajos</h2>
                 <a href="./work.html" class="font-text">Ver Galeria</a>
             </div>
             <div class="container-buttonpad" gradient></div>
 
             <div class="container-item">
                 <div class="item">
+                    <h1 class="item-metadata font-text">Social</h1>
                     <img src="./content/img/item1.webp" alt="item 1" loading="lazy" decoding="async">
                 </div>
 
                 <div class="item">
+                    <h1 class="item-metadata font-text">Gastronomia</h1>
                     <img src="./content/img/item2.webp" alt="item 2" loading="lazy" decoding="async">
                 </div>
                 
                 <div class="item">
+                    <h1 class="item-metadata font-text">Comercio</h1>
                     <img src="./content/img/item3.webp" alt="item 3" loading="lazy" decoding="async">
                 </div>
 
                 <div class="item">
+                    <h1 class="item-metadata font-text">Productos</h1>
                     <img src="./content/img/item4.webp" alt="item 4" loading="lazy" decoding="async">
                 </div>
 
                 <div class="item">
+                    <h1 class="item-metadata font-text">Artistas</h1>
                     <img src="./content/img/item5.webp" alt="item 5" loading="lazy" decoding="async">
                 </div>
                 
                 <div class="item">
+                    <h1 class="item-metadata font-text">Audiovisual</h1>
                     <img src="./content/img/item6.webp" alt="item 6" loading="lazy" decoding="async">
                 </div>
                 
                 <div class="item">
+                    <h1 class="item-metadata font-text">Moda</h1>
                     <img src="./content/img/item7.webp" alt="item 7" loading="lazy" decoding="async">
                 </div>
                 
                 <div class="item">
+                    <h1 class="item-metadata font-text">Conceptuales</h1>
                     <img src="./content/img/item8.webp" alt="item 8" loading="lazy" decoding="async">
                 </div>
             </div>
@@ -234,12 +243,12 @@
             imagelist.style.setProperty('--set-width', listWidth + 'px');
 
             function buildCopies() {
-                imagelist.querySelectorAll('[data-clone]').forEach(c => c.remove());
-
                 const totalCopies = Math.ceil(window.innerWidth / listWidth);
                 const currentWidth = imagelist.querySelectorAll('[data-clone]').length / itemList.length;
 
-                if (currentWidth == totalCopies) return;
+                if (currentWidth === totalCopies) return;
+
+                imagelist.querySelectorAll('[data-clone]').forEach(c => c.remove());
 
                 for (let i = 0; i < totalCopies; i++) {
                     itemList.forEach(item => {
@@ -260,8 +269,11 @@
             });
 
             // video autopause
-            const backgroundvideo = document.querySelector('.background-video');
-            new IntersectionObserver(([e]) => e.isIntersecting ? backgroundvideo.play() : backgroundvideo.pause()).observe(backgroundvideo);
+            const pauser = new IntersectionObserver(entries =>
+                entries.forEach(e => e.target.classList.toggle('offscreen', !e.isIntersecting))
+            );
+
+            document.querySelectorAll('.container-item, .about-card-scene').forEach(el => pauser.observe(el))
 
             // before / after slider
             document.querySelectorAll('.compare-box').forEach(box => {

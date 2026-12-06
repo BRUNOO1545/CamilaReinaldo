@@ -775,7 +775,7 @@ body {
 /* items */
 .container-list {
     width: 100%;
-    height: 550px;
+    height: 425px;
     overflow: hidden;
     display: flex;
     flex-direction: row;
@@ -828,7 +828,7 @@ body {
 
 .container-item {
     width: max-content;
-    min-height: 500px;
+    min-height: 400px;
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
@@ -844,13 +844,33 @@ body {
 }
 
 .container-item .item {
+    position: relative;
     flex-shrink: 0;
     margin: 8px;
-    width: 300px;
-    height: 500px;
+    width: 250px;
+    height: 400px;
     border-radius: 12px;
     display: flex;
     overflow: hidden;
+}
+
+.container-item .item .item-metadata {
+    color: var(--color-text);
+    position: absolute;
+    font-size: 1.3rem;
+    z-index: 3;
+    margin: 2px 8px;
+    padding: 0 4px 4px;
+    bottom: 2px; /* -80px; */
+    width: 100%;
+    text-align: left;
+    letter-spacing: 1px;
+    transition: bottom 0.2s;
+    text-shadow: 2px 2px 7px var(--color-background-container);
+}
+
+.container-item .item:hover .item-metadata {
+    bottom: 2px;
 }
 
 .container-item img {
