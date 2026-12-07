@@ -150,6 +150,10 @@
         font-size: 2rem;
         max-width: 450px;
     }
+    
+    .compare-box[hiddenonmobile] {
+        display: none;
+    }
 
     .container-list {
         height: auto;
@@ -234,6 +238,10 @@
     .first-container-title {
         font-size: 6.8rem;
         max-width: 700px;
+    }
+
+    .compare-box[hiddenonpc] {
+        display: none;
     }
 
     .container-list {
@@ -855,6 +863,15 @@ body {
     flex-wrap: nowrap;
 }
 
+.about-card-scene .card-back .card-signature {
+    width: 35%;
+    height: auto;
+    position: absolute;
+    left: 10%;
+    bottom: 10%;
+    rotate: 340deg;
+}
+
 .about-card-scene .card-back .card-date {
     align-self: flex-end;
 }
@@ -898,6 +915,19 @@ body {
     padding: 0;
     background: linear-gradient(to left, var(--color-background), transparent 60%);
     pointer-events: none;
+}
+
+.container-buttonpad h1 {
+    color: #000;
+    letter-spacing: 2px;
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.container-buttonpad h2 {
+    color: #000;
+    font-size: 1rem;
+    margin-bottom: 12px;
 }
 
 .container-buttonpad a {
@@ -962,6 +992,7 @@ body {
     letter-spacing: 1px;
     transition: bottom 0.2s;
     text-shadow: 2px 2px 7px var(--color-background-container);
+    pointer-events: none;
 }
 /*
 .container-item .item:hover .item-metadata {
