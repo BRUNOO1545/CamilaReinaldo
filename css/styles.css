@@ -139,6 +139,31 @@
         font-size: 2rem;
         max-width: 450px;
     }
+
+    .container-list {
+        height: auto;
+        flex-direction: column-reverse;
+    }
+
+    .container-buttonpad {
+        align-items: center;
+    }
+
+    .container-buttonpad:not([gradient_in]):not([gradient_out]) {
+        position: static;
+        width: auto;
+        padding: 16px 24px 0;
+        background: none;
+    }
+
+    .container-buttonpad[gradient_in],
+    .container-buttonpad[gradient_out] {
+        display: none;
+    }
+
+    .container-buttonpad a {
+        margin: 24px 0;
+    }
 }
 
 /* big screens */
@@ -198,6 +223,19 @@
     .first-container-title {
         font-size: 6.8rem;
         max-width: 700px;
+    }
+
+    .container-list {
+        height: auto;
+        flex-direction: row;
+    }
+
+    .container-buttonpad {
+        align-items: flex-start;
+    }
+
+    .container-buttonpad a {
+        margin: 24px 12px 0 0;
     }
 }
 
@@ -294,6 +332,12 @@
 .error-container .main-text a:hover {
     background-color: var(--color-text-slogan);
     color: var(--color-text-shadow);
+}
+
+.offscreen,
+.offscreen .card,
+.offscreen .card-holo::after {
+    animation-play-state: paused !important;
 }
 
 /* body */
@@ -774,44 +818,43 @@ body {
 
 /* items */
 .container-list {
+    position: relative;
     width: 100%;
-    height: 425px;
     overflow: hidden;
     display: flex;
-    flex-direction: row;
     flex-wrap: nowrap;
 }
 
 .container-buttonpad {
     position: absolute;
     width: 20%;
-    height: inherit;
+    top: 0;
+    bottom: 0;
+    left: 0;
     z-index: 99;
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
     justify-content: center;
-    align-items: flex-start;
     padding-left: 32px;
     background-color: var(--color-background);
 }
 
 .container-buttonpad[gradient_in] {
-    position: absolute;
     left: calc(20% + 32px);
     width: 20%;
-    height: inherit;
-    z-index: 99;
+    padding: 0;
     background: linear-gradient(to right, var(--color-background), transparent 60%);
+    pointer-events: none;
 }
 
 .container-buttonpad[gradient_out] {
-    position: absolute;
+    left: auto;
     right: 0;
     width: 5%;
-    height: inherit;
-    z-index: 99;
+    padding: 0;
     background: linear-gradient(to left, var(--color-background), transparent 60%);
+    pointer-events: none;
 }
 
 .container-buttonpad a {
@@ -823,8 +866,6 @@ body {
     border-width: 1px;
     border-radius: 12px;
     border-color: var(--color-text-slogan);
-    margin-right: 12px;
-    margin-top: 24px;
     padding: 10px 16px;
     font-size: 1rem;
     transition: all 0.5s;
@@ -870,17 +911,19 @@ body {
     z-index: 3;
     margin: 2px 8px;
     padding: 0 4px 4px;
+    left: 0;
+    right: 0;
     bottom: 2px; /* -80px; */
-    width: 100%;
+    width: auto;
     text-align: left;
     letter-spacing: 1px;
     transition: bottom 0.2s;
     text-shadow: 2px 2px 7px var(--color-background-container);
 }
-
+/*
 .container-item .item:hover .item-metadata {
     bottom: 2px;
-}
+} */
 
 .container-item img {
     width: 100%;
