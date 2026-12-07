@@ -114,7 +114,9 @@
                     <div class="card">
                         <div class="card-face card-front">
                             <div class="card-holo">
-                                <img src="./content/img/card_bg_noir.png" alt="Card front">
+                                <img class="card-base" src="./content/img/card_bg_noir.png" alt="Card front">
+                                <img class="card-normal-relief" src="./content/img/card_bg_noir_normal.png" alt="" aria-hidden="true">
+                                <img class="card-normal-glow" src="./content/img/card_bg_noir_normal.png" alt="" aria-hidden="true">
                             </div>
                         </div>
 
@@ -302,5 +304,30 @@
                 introanim.observe(box);
             });
         </script>
+
+        <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
+            <defs>
+                <filter id="normal-map-relief" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values="
+                        3.0 -3.0 0 0 0.5
+                        3.0 -3.0 0 0 0.5
+                        3.0 -3.0 0 0 0.5
+                        0    0   0 1 0" />
+                </filter>
+
+                <filter id="normal-map-glow" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values="
+                        4.0 -4.0 0 0 -0.25
+                        4.0 -4.0 0 0 -0.25
+                        4.0 -4.0 0 0 -0.25
+                        0    0   0 1  0" result="edges" />
+                    <feGaussianBlur in="edges" stdDeviation="2.2" result="bloom" />
+                    <feMerge>
+                        <feMergeNode in="bloom" />
+                        <feMergeNode in="edges" />
+                    </feMerge>
+                </filter>
+            </defs>
+        </svg>
     </body>
 </html>

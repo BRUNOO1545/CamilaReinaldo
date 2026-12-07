@@ -82,6 +82,17 @@
     75%, 100% { background-position: 0% 0%; }
 }
 
+@keyframes normal-beam-sweep {
+    0%, 25% {
+        -webkit-mask-position: 100% 100%;
+        mask-position: 100% 100%;
+    }
+    75%, 100% {
+        -webkit-mask-position: 0% 0%;
+        mask-position: 0% 0%;
+    }
+}
+
 /* small creens */
 @media (max-width: 850px) {
     .nav-menu-container {
@@ -720,6 +731,43 @@ body {
     background: var(--color-background);
 }
 
+.about-card-scene .card-front .card-holo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.about-card-scene .card-front .card-holo > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.about-card-scene .card-front .card-base {
+    /* filter: brightness(0.84) contrast(1.12); */
+    filter: brightness(0.9) grayscale(1);
+}
+
+.about-card-scene .card-front .card-normal-relief {
+    filter: url(#normal-map-relief);
+    mix-blend-mode: hard-light;
+    opacity: 0.55;
+}
+
+.about-card-scene .card-front .card-normal-glow {
+    filter: url(#normal-map-glow);
+    mix-blend-mode: screen;
+    opacity: 0.55;
+}
+
+.about-card-scene .card-front .card-holo::after {
+    opacity: 0.42;
+}
+
 .about-card-scene .card-photo {
     position: relative;
     isolation: isolate;
@@ -735,6 +783,7 @@ body {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 3;
     background: linear-gradient(115deg,
         transparent 36%,
         rgba(173, 173, 173, 0.8) 42%,
@@ -745,24 +794,18 @@ body {
         transparent 64%);
     background-size: 300% 300%;
     mix-blend-mode: color-dodge;
-    opacity: .5;
+    opacity: 0.5;
     pointer-events: none;
     animation: holo-sweep 8s linear -4s infinite;
 }
 
-.about-card-scene:hover .card-holo::after {
-    animation-play-state: paused;
+.about-card-scene .card-front .card-holo::after {
+    animation-delay: 0s;
+    opacity: 0.45;
 }
 
-.about-card-scene .card-holo::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: repeating-linear-gradient(115deg,
-        rgba(255,255,255,.12) 0 2px, transparent 2px 6px);
-    mix-blend-mode: overlay;
-    pointer-events: none;
+.about-card-scene:hover .card-holo::after {
+    animation-play-state: paused;
 }
 
 .about-card-scene .card-front .card-photo img {
