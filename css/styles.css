@@ -13,7 +13,8 @@
     --color-text-shadow: #000000;
     --color-background: #faebd7;
     --color-background-alt: #111154;
-    --color-background-nav: #0F0F0F;
+    --color-background-nav: #000000;
+    --color-background-footer: #000000;
     --color-background-container: #0F0F0F;
     --color-scrollbar-thumb:        light-dark(#202020, #ffffff);
     --color-scrollbar-thumb-hover:  light-dark(#000000, #c7c7c7);
@@ -1017,7 +1018,7 @@ body {
     width: 100%;
     min-height: 380px;
     height: auto;
-    background-color: var(--color-background-container);
+    background-color: var(--color-background-footer);
     padding-top: 24px;
     display: flex;
     flex-direction: row;
