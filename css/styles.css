@@ -11,6 +11,7 @@
     --color-text-slogan: #e1b400; /* #c59c00*/
     --color-text-slogan-alt: #bf333c;
     --color-text-shadow: #000000;
+    --color-text-subtitle: #959595;
     --color-background: #faebd7;
     --color-background-alt: #111154;
     --color-background-nav: #000000;
@@ -237,8 +238,8 @@
     }
 
     .first-container-title {
-        font-size: 6.8rem;
-        max-width: 700px;
+        font-size: 5rem;
+        max-width: 500px;
     }
 
     .compare-box[hiddenonpc] {
@@ -401,17 +402,35 @@ body {
 .nav-menu-container li {
     list-style-type: none;
     margin: 16px 24px;
-    scale: 1;
-    transition: scale 0.4s;
-}
-
-.nav-menu-container li:hover {
-    scale: 1.1;
 }
 
 .nav-menu-container li a {
     text-decoration: none;
     color: var(--color-text);
+    transition: color 0.4s;
+}
+
+.nav-menu-container li a:hover {
+    color: var(--color-text-slogan);
+}
+
+.nav-menu-container li a::after {
+    content: "";
+    display: block;
+    position: relative;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 0;
+    border-style: none none solid none;
+    border-width: 1px;
+    border-color: var(--color-text-slogan);
+    transition: width 0.2s;
+}
+
+.nav-menu-container li a:hover::after {
+    width: 100%;
+    border-color: var(--color-text-slogan);
 }
 
 .nav-menu-hamburger {
@@ -509,7 +528,6 @@ body {
 .first-container-buttons a:hover {
     background-color: var(--color-text-slogan);
     color: var(--color-text-shadow);
-    scale: 1.1;
 }
 
 .first-container-buttons a[alt] {
@@ -518,8 +536,29 @@ body {
     border-color: transparent;
 }
 
+.first-container-buttons a[alt]::after {
+    content: "";
+    display: block;
+    position: relative;
+    margin-top: 2px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 0;
+    border-style: none none solid none;
+    border-width: 1px;
+    border-color: var(--color-text-slogan);
+    transition: width 0.2s;
+}
+
+.first-container-buttons a[alt]:hover::after {
+    width: 100%;
+    border-color: var(--color-text-slogan);
+}
+
 .first-container-title {
     color: var(--color-text);
+    text-shadow: 1px 1px 3px var(--color-text-shadow);
 }
 
 .first-container-slogan {
@@ -555,14 +594,15 @@ body {
 
 /* compare */
 .container-compare {
-    margin: 24px 0;
-    width: 100%;
+    padding: 24px;
+    width: calc(100% - 48px);
     min-height: 500px;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
+    background-color: var(--color-background-container);
 }
 
 .compare-box {
@@ -995,10 +1035,6 @@ body {
     text-shadow: 2px 2px 7px var(--color-background-container);
     pointer-events: none;
 }
-/*
-.container-item .item:hover .item-metadata {
-    bottom: 2px;
-} */
 
 .container-item img {
     width: 100%;
@@ -1011,6 +1047,83 @@ body {
 
 .container-item img:hover {
     scale: 1.0;
+}
+
+/* FAQ */
+.faq {
+    interpolate-size: allow-keywords;
+    padding: 64px 24px;
+    background-color: var(--color-background-container);
+}
+
+.faq > h1 {
+    max-width: 800px;
+    margin: 0 auto 24px;
+    color: var(--color-text);
+    font-size: 2rem;
+}
+
+.faq details {
+    max-width: 800px;
+    margin: 0 auto;
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+
+.faq details:first-of-type {
+    border-top: 1px solid rgba(255, 255, 255, .14);
+}
+
+.faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0 20px 24px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--color-text);
+    font-size: 1.35rem;
+    transition: color .3s;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    flex: none;
+    color: var(--color-text-slogan);
+    font-size: 1.6rem;
+    line-height: 1;
+    transition: transform .35s;
+    padding-right: 12px;
+}
+
+.faq summary:hover,
+.faq details[open] summary {
+    color: var(--color-text-slogan);
+}
+
+.faq details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size .4s ease, content-visibility .4s allow-discrete;
+}
+
+.faq details[open]::details-content {
+    block-size: auto;
+}
+
+.faq p {
+    padding: 0 0 22px 24px;
+    max-width: 56ch;
+    color: var(--color-text-subtitle);
+    line-height: 1.7;
 }
 
 /* footer */
@@ -1057,7 +1170,7 @@ body {
     min-width: 196px;
     margin: 4px 0;
     text-decoration: none;
-    color: #959595;
+    color: var(--color-text-subtitle);
     scale: 1;
     transition: transform 0.5s;
 }
