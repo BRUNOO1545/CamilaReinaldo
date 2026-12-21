@@ -1,13 +1,13 @@
 const nav = document.getElementById('nav');
 const footer = document.getElementById('footer');
+const floatingButton = document.getElementById('floatingButton');
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    //#region Nav
     const currentURL = window.location.pathname;
     const firstWord = currentURL.endsWith('/') || currentURL.endsWith('/index.html');
     const baseURL = firstWord ? '' : './index.html';
-    
+
+    //#region Nav
     nav.innerHTML = `
         <img src="./content/img/title.png" style="width: auto; height: 52px; margin-left: 12px; clip-path: polygon(3% 22%, 6% 6%, 100% 0, 100% 100%, 13% 100%, 3% 80%);">
         
@@ -23,6 +23,19 @@ document.addEventListener("DOMContentLoaded", () => {
         <button class="nav-menu-hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
             <img src="./content/img/ui_hamburger.svg" alt="">
         </button>
+    `;
+
+    //#endregion
+
+    //#region Floating button
+    const whatsappMessage = new URLSearchParams({
+        text: "Hola Camila, te queria contactar para hacer una colaboración."
+    });
+
+    floatingButton.innerHTML = `
+        <a href="https://wa.me/5491137816827?${whatsappMessage}" target="_blank">
+            <img src="./content/img/ui_whatsapp.svg" alt="WhatsApp contact icon">
+        </a>
     `;
 
     //#endregion
@@ -71,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <h1 class="font-text" style="color: #fff;">Más</h1>
             
                 <a href="./work.html" class="font-text">Galeria</a>
-                <a href="#about-me" class="font-text">Sobre Mí</a>
+                <a href="${baseURL}#about-me" class="font-text">Sobre Mí</a>
                 <a href="" class="font-text">Contacto</a>
                 <a href="./content/pdf/CV_Camila_Reinaldo_Harvard.pdf" target="_blank" rel="noopener" class="font-text">Curriculum Vitae</a>
                 <a href="" class="font-text">Politica de privacidad</a>
