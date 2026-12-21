@@ -95,7 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const secretButton = footer.querySelector('#sloganButton');
     const secretApple = footer.querySelector('.footer-slogan-secret');
     const secretAppleImg = footer.querySelector('#secretAppleLogo');
-    let secretActivatedCount = 0;
     let secretActivated = false;
 
     secretButton.addEventListener('click', () => {
@@ -103,9 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         secretApple.classList.remove('hidden');
         secretActivated = true;
-
-        secretActivatedCount++;
-        secretAppleImg.src = `./content/img/apple.gif?v=${secretActivatedCount}`;
+        secretAppleImg.src = `./content/img/apple.gif`;
 
         setTimeout(() => {
             secretApple.classList.add('hidden');
