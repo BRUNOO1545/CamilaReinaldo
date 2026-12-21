@@ -99,6 +99,13 @@
     to { transform: translateX(-50%); }
 }
 
+@keyframes slogan-secret-apple {
+    0%   { opacity: 0; }
+    25%  { opacity: 1; }
+    75%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     .ticker-track { animation: none; }
@@ -1225,6 +1232,11 @@ body {
     justify-content: center;
     align-items: center;
     pointer-events: none;
+    animation: slogan-secret-apple 2s forwards;
+}
+
+.footer-slogan-secret.hidden {
+    display: none !important;
 }
 
 .footer-slogan-secret img {

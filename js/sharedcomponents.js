@@ -1,9 +1,36 @@
+const nav = document.getElementById('nav');
 const footer = document.getElementById('footer');
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    //#region Nav
+    const currentURL = window.location.pathname;
+    const firstWord = currentURL.endsWith('/') || currentURL.endsWith('/index.html');
+    const baseURL = firstWord ? '' : './index.html';
+    
+    nav.innerHTML = `
+        <img src="./content/img/title.png" style="width: auto; height: 52px; margin-left: 12px; clip-path: polygon(3% 22%, 6% 6%, 100% 0, 100% 100%, 13% 100%, 3% 80%);">
+        
+        <!-- <h1 class="nav-menu-name font-name" onclick="window.location.href = './index.html'">Camila Reinaldo</h1> -->
+
+        <ul class="nav-menu-container font-text-alt">
+            <li><a href="${baseURL}#home">INICIO</a></li>
+            <li><a href="${baseURL}#about-me">SOBRE MI</a></li>
+            <li><a href="${baseURL}#work">GALERIA</a></li>
+            <li><a href="${baseURL}#contact">CONTACTO</a></li>
+        </ul>
+
+        <button class="nav-menu-hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+            <img src="./content/img/ui_hamburger.svg" alt="">
+        </button>
+    `;
+
+    //#endregion
+
+    //#region Footer
     footer.innerHTML = `
-        <div class="footer-slogan-secret" aria-hidden="true">
-            <img src="./content/img/apple.gif">
+        <div class="footer-slogan-secret hidden" aria-hidden="true" inert>
+            <img src="./content/img/apple.gif" id="secretAppleLogo">
             <h1 class="font-intro">Juan 3:16</h1>
         </div>
         
@@ -12,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <img src="./content/img/FADU_UBA_logo.png" width="320px" style="filter: invert(1);">
             <h1 class="font-text" style="color: #fff;">Diseño de imagen y sonido</h1>
 
-            <h1 class="footer-slogan font-slogan" onclick="console.log('Boton clickeado!')">Soli Deo Gloria</h1>
+            <h1 class="footer-slogan font-slogan" id="sloganButton">Soli Deo Gloria</h1>
         </div>
 
         <div class="footer-options">
@@ -51,4 +78,27 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         </div>
     `;
+
+    const secretButton = footer.querySelector('#sloganButton');
+    const secretApple = footer.querySelector('.footer-slogan-secret');
+    const secretAppleImg = footer.querySelector('#secretAppleLogo');
+    let secretActivatedCount = 0;
+    let secretActivated = false;
+
+    secretButton.addEventListener('click', () => {
+        if (secretActivated) return;
+
+        secretApple.classList.remove('hidden');
+        secretActivated = true;
+
+        secretActivatedCount++;
+        secretAppleImg.src = `./content/img/apple.gif?v=${secretActivatedCount}`;
+
+        setTimeout(() => {
+            secretApple.classList.add('hidden');
+            secretActivated = false;
+        }, 2000);
+    });
+
+    //#endregion
 });
