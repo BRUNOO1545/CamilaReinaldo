@@ -33,10 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
     //#region Floating button
 
     if (floatingButton) {
-        const whatsappMessage = new URLSearchParams({
-            text: "Hola Camila, te queria contactar para hacer una colaboración."
-        });
-
         floatingButton.innerHTML = `
             <a href="/contact.html">
                 <img src="./content/img/ui_whatsapp.svg" alt="WhatsApp contact icon">
