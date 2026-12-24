@@ -10,11 +10,67 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600&family=Dancing+Script:wght@500&family=Montserrat:wght@500&family=Crimson+Text:ital,wght@1,600&&display=swap" rel="stylesheet">
         <script src="./js/sharedcomponents.js" defer></script>
+        <script src="./js/contact.js" defer></script>
     </head>
     
     <body>
+        <!-- 
         <nav class="nav-main" id="nav"></nav>
         
         <footer class="main-footer" id="footer"></footer>
+         -->
+
+        <form class="contact-form" id="whatsappContact">
+            <label>Nombre <input name="name" placeholder="John Doe" required></label>
+
+            <label>Motivo
+                <select name="motive" required>
+                    <option value="" selected disabled hidden>Seleccionar motivo...</option>
+                    <option>Fotografia social</option>
+                    <option>Fotografia gastronómica</option>
+                    <option>Fotografia de eventos</option>
+                    <option>Fotografia de productos</option>
+                    <option>Fotografia de artistas</option>
+                    <option>Fotografia de moda</option>
+                    <option>Fotografia fine art</option>
+                    <option>Producción audiovisual</option>
+                    <option>Otro</option>
+                </select>
+            </label>
+
+            <label>Duracion de la sesión
+                <select name="duration" required>
+                    <option value="" selected disabled hidden>Seleccionar duracion...</option>
+
+                    <optgroup label="Horas">
+                        <option>Menos de 2hs</option>
+                        <option>Entre 2hs y 4hs</option>
+                        <option>Entre 4hs y 8hs</option>
+                        <option>Entre 8hs y 16hs</option>
+                        <option>Entre 16hs y 24hs</option>
+                    </optgroup>
+
+                    <optgroup label="Dias">
+                        <option>Entre 1 día y 2 dias</option>
+                        <option>Entre 2 dias y 7 dias</option>
+                        <option>Entre 7 dias y 14 dias</option>
+                        <option>Entre 14 dias y 31 dias</option>
+                        <option>Entre 31 dias y 45 dias</option>
+                    </optgroup>
+
+                    <optgroup label="Meses">
+                        <option>Entre 1 mes y 2 meses</option>
+                        <option>Entre 2 meses y 4 meses</option>
+                        <option>Entre 4 meses y 6 meses</option>
+                        <option>Entre 6 meses y 12 meses</option>
+                        <option>Más de 12 meses</option>
+                    </optgroup>
+                </select>
+            </label>
+
+            <label>Detalles Adicionales (Opcional)<textarea name="extradetails" placeholder="Ayudame proporcionandome datos adicionales a la consulta."></textarea></label>
+
+            <button type="submit">Enviar</button>
+        </form>
     </body>
 </html>

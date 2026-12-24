@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         floatingButton.innerHTML = `
-            <a href="https://wa.me/5491137816827?${whatsappMessage}" target="_blank">
+            <a href="/contact.html">
                 <img src="./content/img/ui_whatsapp.svg" alt="WhatsApp contact icon">
             </a>
         `;
@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <h1 class="font-text" style="color: #fff;">Contacto y redes</h1>
                 
                     <a href="https://www.linkedin.com/in/camila-celeste-reinaldo/" class="font-text" target="_blank">LinkedIn</a>
-                    <a href="https://wa.me/5491137816827?text=Hola Camila, te queria contactar para hacer una colaboracion." class="font-text" target="_blank">WhatsApp</a>
+                    <a href="/contact.html" class="font-text">WhatsApp</a>
                     <a href="" class="font-text" target="_blank">Instagram</a>
                     <a href="" class="font-text" target="_blank">Flickr</a>
                     <a href="" class="font-text" target="_blank">TikTok</a>
