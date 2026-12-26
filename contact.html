@@ -20,69 +20,79 @@
         <nav class="nav-main" id="nav"></nav>
 
         <form class="contact-main" id="whatsappContact">
-            <div class="contact-form">
-                <div class="form-section">
-                    <h5>Nombre y apellido</h5>
-                    <input name="name" maxlength="50" placeholder="John Doe" required>
+            <h1 class="font-text">Contacto</h1>
+
+            <div class="contact-separator">
+                <div>
+                    <h3 class="font-text" style="max-width: 350px;">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Deleniti ratione, exercitationem ipsa optio atque pariatur magnam quo dolore, modi corrupti illo ipsam, animi illum hic necessitatibus numquam vel! Soluta, harum!</h3>
                 </div>
 
-                <div class="form-section">
-                    <h5>Motivo</h5>
-                    <select name="motive" required>
-                        <option value="" selected disabled hidden>Seleccionar motivo...</option>
-                        <option>Fotografía social</option>
-                        <option>Fotografía gastronómica</option>
-                        <option>Fotografía de eventos</option>
-                        <option>Fotografía de productos</option>
-                        <option>Fotografía de artistas</option>
-                        <option>Fotografía de moda</option>
-                        <option>Fotografía fine art</option>
-                        <option>Producción audiovisual</option>
-                        <option>Otro</option>
-                    </select>
+                <div class="contact-form">
+                    <h2 class="font-text">Contactame</h2>
+
+                    <div class="form-section">
+                        <h5 class="font-text">Nombre y apellido</h5>
+                        <input class="font-text" name="name" maxlength="50" placeholder="John Doe" autocomplete="off" required>
+                    </div>
+
+                    <div class="form-section">
+                        <h5 class="font-text">Motivo</h5>
+                        <select class="font-text" name="motive" required>
+                            <option value="" selected disabled hidden>Seleccionar motivo...</option>
+                            <option>Fotografía social</option>
+                            <option>Fotografía gastronómica</option>
+                            <option>Fotografía de eventos</option>
+                            <option>Fotografía de productos</option>
+                            <option>Fotografía de artistas</option>
+                            <option>Fotografía de moda</option>
+                            <option>Fotografía fine art</option>
+                            <option>Producción audiovisual</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-section">
+                        <h5 class="font-text">Duracion de la sesión</h5>
+                        <select class="font-text" name="duration" required>
+                            <option value="" selected disabled hidden>Seleccionar duración...</option>
+
+                            <optgroup label="Horas">
+                                <option>Menos de 2hs</option>
+                                <option>Entre 2hs y 4hs</option>
+                                <option>Entre 4hs y 8hs</option>
+                                <option>Entre 8hs y 16hs</option>
+                                <option>Entre 16hs y 24hs</option>
+                            </optgroup>
+
+                            <optgroup label="Días">
+                                <option>Entre 1 día y 2 días</option>
+                                <option>Entre 2 días y 7 días</option>
+                                <option>Entre 7 días y 14 días</option>
+                                <option>Entre 14 días y 31 días</option>
+                                <option>Entre 31 días y 45 días</option>
+                            </optgroup>
+
+                            <optgroup label="Meses">
+                                <option>Entre 1 mes y 2 meses</option>
+                                <option>Entre 2 meses y 4 meses</option>
+                                <option>Entre 4 meses y 6 meses</option>
+                                <option>Entre 6 meses y 12 meses</option>
+                                <option>Más de 12 meses</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-section">
+                        <h5 class="font-text">Detalles Adicionales (Opcional)</h5>
+                        <textarea class="font-text" name="extradetails" maxlength="256" autocomplete="off" placeholder="Escribe datos adicionales a la consulta aqui..."></textarea>
+                    </div>
+
+                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAHBigKpQg47omnJ7" data-theme="auto"></div>
+                    <button class="font-text" type="submit">Enviar consulta</button>
                 </div>
-
-                <div class="form-section">
-                    <h5>Duracion de la sesión</h5>
-                    <select name="duration" required>
-                        <option value="" selected disabled hidden>Seleccionar duración...</option>
-
-                        <optgroup label="Horas">
-                            <option>Menos de 2hs</option>
-                            <option>Entre 2hs y 4hs</option>
-                            <option>Entre 4hs y 8hs</option>
-                            <option>Entre 8hs y 16hs</option>
-                            <option>Entre 16hs y 24hs</option>
-                        </optgroup>
-
-                        <optgroup label="Días">
-                            <option>Entre 1 día y 2 días</option>
-                            <option>Entre 2 días y 7 días</option>
-                            <option>Entre 7 días y 14 días</option>
-                            <option>Entre 14 días y 31 días</option>
-                            <option>Entre 31 días y 45 días</option>
-                        </optgroup>
-
-                        <optgroup label="Meses">
-                            <option>Entre 1 mes y 2 meses</option>
-                            <option>Entre 2 meses y 4 meses</option>
-                            <option>Entre 4 meses y 6 meses</option>
-                            <option>Entre 6 meses y 12 meses</option>
-                            <option>Más de 12 meses</option>
-                        </optgroup>
-                    </select>
-                </div>
-
-                <div class="form-section">
-                    <h5>Detalles Adicionales (Opcional)</h5>
-                    <textarea name="extradetails" maxlength="256" placeholder="Ayudame proporcionandome datos adicionales a la consulta."></textarea>
-                </div>
-
-                <div class="cf-turnstile" data-sitekey="0x4AAAAAAHBigKpQg47omnJ7" data-theme="auto"></div>
-                <button type="submit">Enviar consulta</button>
             </div>
         </form>
-        
+
         <footer class="main-footer" id="footer"></footer>
     </body>
 </html>

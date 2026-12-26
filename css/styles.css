@@ -1268,24 +1268,59 @@ body {
 
 /* Contact Form */
 .contact-main {
-    padding-top: 128px;
+    padding-top: 96px;
     padding-bottom: 32px;
     width: 100%;
+    min-width: 340px;
     height: auto;
-    background-color: var(--color-background-container);
+    background-color: var(--color-background);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
+.contact-main h1 {
+    margin: 24px 0;
+    font-size: 3rem;
+    color: var(--color-text-shadow);
+}
+
+.contact-separator {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+    justify-content: space-around;
+}
+
 .contact-form {
-    width: clamp(128px, 100%, 512px);
+    width: clamp(300px, 100%, 512px);
+    margin: 12px;
+    padding: 16px 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     color: var(--color-text);
+    background-color: var(--color-background-container);
+    border-radius: 12px;
+}
+
+.contact-form h2 {
+    font-size: 2rem;
+}
+
+.contact-form h5 {
+    font-size: 1rem;
+    display: inline;
+    position: relative;
+    top: 8px;
+    left: 6px;
+    padding: 0 4px;
+    background-color: var(--color-background-container);
 }
 
 .contact-form .form-section {
@@ -1302,13 +1337,11 @@ body {
 
 .contact-form input,
 .contact-form select {
-    box-sizing: border-box;
     width: calc(100% - 4px);
-    padding: 4px;
-    color: var(--color-text-shadow);
-    background-color: var(--color-text);
-    border-radius: 6px;
-    border-style: none;
+    height: 32px;
+    padding: 4px 6px;
+    align-items: center;
+    font-size: 1rem;
 }
 
 .contact-form select,
@@ -1321,17 +1354,41 @@ body {
     padding: 4px;
 }
 
+.contact-form select::picker-icon {
+    content: "+";
+    font-size: 1.5rem;
+    transition: rotate 0.2s;
+}
+
+.contact-form select:open::picker-icon {
+    rotate: 45deg;
+}
+
+.contact-form option::checkmark {
+    content: "●";
+}
+
 .contact-form textarea {
-    box-sizing: border-box;
+    font-size: 1rem;
+    resize: none;
     min-width: calc(100% - 4px);
     max-width: calc(100% - 4px);
     min-height: 128px;
     max-height: 128px;
-    padding: 6px;
-    color: var(--color-text-shadow);
-    background-color: var(--color-text);
+    padding: 6px 8px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    text-align: left;
+    box-sizing: border-box;
+    color: var(--color-text);
+    background-color: var(--color-background-container);
     border-radius: 6px;
-    border-style: none;
+    border-style: solid;
+    border-color: var(--color-text);
+    border-width: 1px;
 }
 
 .contact-form button {
