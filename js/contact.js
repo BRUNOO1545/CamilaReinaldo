@@ -31,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (error) {
                 console.error(error);
                 whatsappWindow?.close();
-                alert('No se pudo enviar, pruebe de nuevo.');
             } finally {
                 window.turnstile?.reset();
                 if (submitButton) submitButton.disabled = false;

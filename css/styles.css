@@ -1265,3 +1265,91 @@ body {
 .footer-icon img:hover {
     scale: 1.1;
 }
+
+/* Contact Form */
+.contact-main {
+    padding-top: 128px;
+    padding-bottom: 32px;
+    width: 100%;
+    height: auto;
+    background-color: var(--color-background-container);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-form {
+    width: clamp(128px, 100%, 512px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+}
+
+.contact-form .form-section {
+    width: calc(100% - 16px);
+    margin: 8px 0;
+    padding: 8px;
+}
+
+.contact-form .form-section-double {
+    width: calc(50% - 16px);
+    margin: 8px 0;
+    padding: 8px;
+}
+
+.contact-form input,
+.contact-form select {
+    box-sizing: border-box;
+    width: calc(100% - 4px);
+    padding: 4px;
+    color: var(--color-text-shadow);
+    background-color: var(--color-text);
+    border-radius: 6px;
+    border-style: none;
+}
+
+.contact-form select,
+.contact-form select::picker(select) {
+    appearance: base-select;
+}
+
+.contact-form select::picker(select) {
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.contact-form textarea {
+    box-sizing: border-box;
+    min-width: calc(100% - 4px);
+    max-width: calc(100% - 4px);
+    min-height: 128px;
+    max-height: 128px;
+    padding: 6px;
+    color: var(--color-text-shadow);
+    background-color: var(--color-text);
+    border-radius: 6px;
+    border-style: none;
+}
+
+.contact-form button {
+    /* align-self: flex-end; */
+    margin: 24px 8px 0;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background-color: var(--color-text-slogan);
+    color: var(--color-text-shadow);
+    border-style: solid;
+    border-width: 1px;
+    border-color: transparent;
+    transition: color 1s, background-color 1s, border-color 1s;
+}
+
+.contact-form button:hover {
+    cursor: pointer;
+    background-color: var(--color-text-shadow);
+    color: var(--color-text-slogan);
+    border-color: var(--color-text-slogan);
+}

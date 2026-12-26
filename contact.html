@@ -17,64 +17,72 @@
     </head>
     
     <body>
-        <!-- 
         <nav class="nav-main" id="nav"></nav>
+
+        <form class="contact-main" id="whatsappContact">
+            <div class="contact-form">
+                <div class="form-section">
+                    <h5>Nombre y apellido</h5>
+                    <input name="name" maxlength="50" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-section">
+                    <h5>Motivo</h5>
+                    <select name="motive" required>
+                        <option value="" selected disabled hidden>Seleccionar motivo...</option>
+                        <option>Fotografía social</option>
+                        <option>Fotografía gastronómica</option>
+                        <option>Fotografía de eventos</option>
+                        <option>Fotografía de productos</option>
+                        <option>Fotografía de artistas</option>
+                        <option>Fotografía de moda</option>
+                        <option>Fotografía fine art</option>
+                        <option>Producción audiovisual</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-section">
+                    <h5>Duracion de la sesión</h5>
+                    <select name="duration" required>
+                        <option value="" selected disabled hidden>Seleccionar duración...</option>
+
+                        <optgroup label="Horas">
+                            <option>Menos de 2hs</option>
+                            <option>Entre 2hs y 4hs</option>
+                            <option>Entre 4hs y 8hs</option>
+                            <option>Entre 8hs y 16hs</option>
+                            <option>Entre 16hs y 24hs</option>
+                        </optgroup>
+
+                        <optgroup label="Días">
+                            <option>Entre 1 día y 2 días</option>
+                            <option>Entre 2 días y 7 días</option>
+                            <option>Entre 7 días y 14 días</option>
+                            <option>Entre 14 días y 31 días</option>
+                            <option>Entre 31 días y 45 días</option>
+                        </optgroup>
+
+                        <optgroup label="Meses">
+                            <option>Entre 1 mes y 2 meses</option>
+                            <option>Entre 2 meses y 4 meses</option>
+                            <option>Entre 4 meses y 6 meses</option>
+                            <option>Entre 6 meses y 12 meses</option>
+                            <option>Más de 12 meses</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-section">
+                    <h5>Detalles Adicionales (Opcional)</h5>
+                    <textarea name="extradetails" maxlength="256" placeholder="Ayudame proporcionandome datos adicionales a la consulta."></textarea>
+                </div>
+
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAHBigKpQg47omnJ7" data-theme="auto"></div>
+                <button type="submit">Enviar consulta</button>
+            </div>
+        </form>
         
         <footer class="main-footer" id="footer"></footer>
-         -->
-
-        <form class="contact-form" id="whatsappContact">
-            <label>Nombre <input name="name" maxlength="50" placeholder="John Doe" required></label>
-
-            <label>Motivo
-                <select name="motive" required>
-                    <option value="" selected disabled hidden>Seleccionar motivo...</option>
-                    <option>Fotografía social</option>
-                    <option>Fotografía gastronómica</option>
-                    <option>Fotografía de eventos</option>
-                    <option>Fotografía de productos</option>
-                    <option>Fotografía de artistas</option>
-                    <option>Fotografía de moda</option>
-                    <option>Fotografía fine art</option>
-                    <option>Producción audiovisual</option>
-                    <option>Otro</option>
-                </select>
-            </label>
-
-            <label>Duracion de la sesión
-                <select name="duration" required>
-                    <option value="" selected disabled hidden>Seleccionar duración...</option>
-
-                    <optgroup label="Horas">
-                        <option>Menos de 2hs</option>
-                        <option>Entre 2hs y 4hs</option>
-                        <option>Entre 4hs y 8hs</option>
-                        <option>Entre 8hs y 16hs</option>
-                        <option>Entre 16hs y 24hs</option>
-                    </optgroup>
-
-                    <optgroup label="Días">
-                        <option>Entre 1 día y 2 días</option>
-                        <option>Entre 2 días y 7 días</option>
-                        <option>Entre 7 días y 14 días</option>
-                        <option>Entre 14 días y 31 días</option>
-                        <option>Entre 31 días y 45 días</option>
-                    </optgroup>
-
-                    <optgroup label="Meses">
-                        <option>Entre 1 mes y 2 meses</option>
-                        <option>Entre 2 meses y 4 meses</option>
-                        <option>Entre 4 meses y 6 meses</option>
-                        <option>Entre 6 meses y 12 meses</option>
-                        <option>Más de 12 meses</option>
-                    </optgroup>
-                </select>
-            </label>
-
-            <label>Detalles Adicionales (Opcional)<textarea name="extradetails" maxlength="256" placeholder="Ayudame proporcionandome datos adicionales a la consulta."></textarea></label>
-
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHBigKpQg47omnJ7" data-theme="auto"></div>
-            <button type="submit">Enviar</button>
-        </form>
     </body>
 </html>
