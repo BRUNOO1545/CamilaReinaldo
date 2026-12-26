@@ -11,6 +11,9 @@
         <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600&family=Dancing+Script:wght@500&family=Montserrat:wght@500&family=Crimson+Text:ital,wght@1,600&&display=swap" rel="stylesheet">
         <script src="./js/sharedcomponents.js" defer></script>
         <script src="./js/contact.js" defer></script>
+
+        <link rel="preconnect" href="https://challenges.cloudflare.com" />
+        <script	src="https://challenges.cloudflare.com/turnstile/v0/api.js"	async defer></script>
     </head>
     
     <body>
@@ -21,18 +24,18 @@
          -->
 
         <form class="contact-form" id="whatsappContact">
-            <label>Nombre <input name="name" placeholder="John Doe" required></label>
+            <label>Nombre <input name="name" maxlength="50" placeholder="John Doe" required></label>
 
             <label>Motivo
                 <select name="motive" required>
                     <option value="" selected disabled hidden>Seleccionar motivo...</option>
-                    <option>Fotografia social</option>
-                    <option>Fotografia gastronómica</option>
-                    <option>Fotografia de eventos</option>
-                    <option>Fotografia de productos</option>
-                    <option>Fotografia de artistas</option>
-                    <option>Fotografia de moda</option>
-                    <option>Fotografia fine art</option>
+                    <option>Fotografía social</option>
+                    <option>Fotografía gastronómica</option>
+                    <option>Fotografía de eventos</option>
+                    <option>Fotografía de productos</option>
+                    <option>Fotografía de artistas</option>
+                    <option>Fotografía de moda</option>
+                    <option>Fotografía fine art</option>
                     <option>Producción audiovisual</option>
                     <option>Otro</option>
                 </select>
@@ -40,7 +43,7 @@
 
             <label>Duracion de la sesión
                 <select name="duration" required>
-                    <option value="" selected disabled hidden>Seleccionar duracion...</option>
+                    <option value="" selected disabled hidden>Seleccionar duración...</option>
 
                     <optgroup label="Horas">
                         <option>Menos de 2hs</option>
@@ -50,12 +53,12 @@
                         <option>Entre 16hs y 24hs</option>
                     </optgroup>
 
-                    <optgroup label="Dias">
-                        <option>Entre 1 día y 2 dias</option>
-                        <option>Entre 2 dias y 7 dias</option>
-                        <option>Entre 7 dias y 14 dias</option>
-                        <option>Entre 14 dias y 31 dias</option>
-                        <option>Entre 31 dias y 45 dias</option>
+                    <optgroup label="Días">
+                        <option>Entre 1 día y 2 días</option>
+                        <option>Entre 2 días y 7 días</option>
+                        <option>Entre 7 días y 14 días</option>
+                        <option>Entre 14 días y 31 días</option>
+                        <option>Entre 31 días y 45 días</option>
                     </optgroup>
 
                     <optgroup label="Meses">
@@ -68,8 +71,9 @@
                 </select>
             </label>
 
-            <label>Detalles Adicionales (Opcional)<textarea name="extradetails" placeholder="Ayudame proporcionandome datos adicionales a la consulta."></textarea></label>
+            <label>Detalles Adicionales (Opcional)<textarea name="extradetails" maxlength="256" placeholder="Ayudame proporcionandome datos adicionales a la consulta."></textarea></label>
 
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHBigKpQg47omnJ7" data-theme="auto"></div>
             <button type="submit">Enviar</button>
         </form>
     </body>
