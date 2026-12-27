@@ -5,15 +5,15 @@ const floatingButton = document.getElementById('floatingButton');
 document.addEventListener("DOMContentLoaded", () => {
     const currentURL = window.location.pathname;
     const firstWord = currentURL.endsWith('/') || currentURL.endsWith('/index.html');
-    const baseURL = firstWord ? '' : './index.html';
+    const baseURL = firstWord ? '' : '/index.html';
 
     //#region Nav
 
     if (nav) {
         nav.innerHTML = `
-            <img src="./content/img/title.png" style="width: auto; height: 52px; margin-left: 12px; clip-path: polygon(3% 22%, 6% 6%, 100% 0, 100% 100%, 13% 100%, 3% 80%);">
+            <img src="/content/img/title.png" style="width: auto; height: 52px; margin-left: 12px; clip-path: polygon(3% 22%, 6% 6%, 100% 0, 100% 100%, 13% 100%, 3% 80%);">
             
-            <!-- <h1 class="nav-menu-name font-name" onclick="window.location.href = './index.html'">Camila Reinaldo</h1> -->
+            <!-- <h1 class="nav-menu-name font-name" onclick="window.location.href = '/index.html'">Camila Reinaldo</h1> -->
 
             <ul class="nav-menu-container font-text-alt">
                 <li><a href="${baseURL}#home">INICIO</a></li>
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </ul>
 
             <button class="nav-menu-hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
-                <img src="./content/img/ui_hamburger.svg" alt="">
+                <img src="/content/img/ui_hamburger.svg" alt="">
             </button>
         `;
     }
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (floatingButton) {
         floatingButton.innerHTML = `
             <a href="/contact.html">
-                <img src="./content/img/ui_whatsapp.svg" alt="WhatsApp contact icon">
+                <img src="/content/img/ui_whatsapp.svg" alt="WhatsApp contact icon">
             </a>
         `;
     }
@@ -47,13 +47,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (footer) {
         footer.innerHTML = `
             <div class="footer-slogan-secret hidden" aria-hidden="true" inert>
-                <img src="./content/img/apple.gif" id="secretAppleLogo">
+                <img src="/content/img/apple.gif" id="secretAppleLogo">
                 <h1 class="font-intro">Juan 3:16</h1>
             </div>
             
             <div class="footer-container">
-                <img src="./content/img/title.png" style="width: auto; height: 72px; ">
-                <img src="./content/img/FADU_UBA_logo.png" width="320px" style="filter: invert(1);">
+                <img src="/content/img/title.png" style="width: auto; height: 72px; ">
+                <img src="/content/img/FADU_UBA_logo.png" width="320px" style="filter: invert(1);">
                 <h1 class="font-text" style="color: #fff;">Diseño de imagen y sonido</h1>
 
                 <h1 class="footer-slogan font-slogan" id="sloganButton">Soli Deo Gloria</h1>
@@ -65,10 +65,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 
                     <a href="https://www.linkedin.com/in/camila-celeste-reinaldo/" class="font-text" target="_blank">LinkedIn</a>
                     <a href="/contact.html" class="font-text">WhatsApp</a>
-                    <a href="" class="font-text" target="_blank">Instagram</a>
-                    <a href="" class="font-text" target="_blank">Flickr</a>
-                    <a href="" class="font-text" target="_blank">TikTok</a>
-                    <a href="" class="font-text" target="_blank">YouTube</a>
+                    <a href="https://www.instagram.com/camilaareinaldo/" class="font-text" target="_blank">Instagram</a>
+                    <a href="https://www.flickr.com/photos/135686053@N08/" class="font-text" target="_blank">Flickr</a>
+                    <a href="https://www.tiktok.com/@cieloazulproducci" class="font-text" target="_blank">TikTok</a>
+                    <a href="https://www.youtube.com/@CamilaCelesteReinaldo" class="font-text" target="_blank">YouTube</a>
                 </div>
 
                 <div class="footer-container">
@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="footer-container">
                     <h1 class="font-text" style="color: #fff;">Más</h1>
                 
-                    <a href="./work.html" class="font-text">Galeria</a>
+                    <a href="/work.html" class="font-text">Galeria</a>
                     <a href="${baseURL}#about-me" class="font-text">Sobre Mí</a>
                     <a href="/contact.html" class="font-text">Contacto</a>
                     <a href="/content/pdf/CV_Camila_Reinaldo_Harvard.pdf" target="_blank" rel="noopener" class="font-text">Curriculum Vitae</a>
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             secretApple.classList.remove('hidden');
             secretActivated = true;
-            secretAppleImg.src = `./content/img/apple.gif`;
+            secretAppleImg.src = `/content/img/apple.gif`;
 
             setTimeout(() => {
                 secretApple.classList.add('hidden');
