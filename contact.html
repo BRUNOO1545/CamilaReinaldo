@@ -27,13 +27,14 @@
         <meta property="og:image:width" content="1000">
         <meta property="og:image:height" content="1000">
         <meta property="og:locale" content="es_AR"/>
+        <meta http-equiv="origin-trial" content="ApkemDzUjMOuk+ADjRRO1cQY4WdIUgcZCElQO+9SwE8Yas5kGxQZKRHXbgKIVK7QC9z//rxgSBTGiPwzDdvIIQYAAABSeyJvcmlnaW4iOiJodHRwczovL2NhbWlsYXJlaW5hbGRvLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODExMjAzMjAwfQ==">
     </head>
     
     <body>
         <nav class="nav-main" id="nav"></nav>
 
         <main>
-            <form class="contact-main" id="whatsappContact">
+            <form class="contact-main" id="whatsappContact" toolname="consultar_sesion" tooldescription="Prepara una consulta a Camila Reinaldo por fotografía o producción audiovisual.">
                 <h1 class="font-text">Contacto</h1>
 
                 <div class="contact-separator">
@@ -46,12 +47,12 @@
 
                         <div class="form-section">
                             <h5 class="font-text">Nombre y apellido</h5>
-                            <input class="font-text" name="name" maxlength="50" placeholder="John Doe" autocomplete="off" required>
+                            <input class="font-text" name="name" maxlength="50" placeholder="John Doe" autocomplete="off" required toolparamdescription="Nombre y apellido de quien consulta.">
                         </div>
 
                         <div class="form-section">
                             <h5 class="font-text">Motivo</h5>
-                            <select class="font-text" name="motive" required>
+                            <select class="font-text" name="motive" required toolparamdescription="Tipo de trabajo que se quiere contratar. Usar 'Otro' si ninguno encaja.">
                                 <option value="" selected disabled hidden>Seleccionar motivo...</option>
                                 <option>Fotografía social</option>
                                 <option>Fotografía gastronómica</option>
@@ -67,7 +68,7 @@
 
                         <div class="form-section">
                             <h5 class="font-text">Duracion de la sesión</h5>
-                            <select class="font-text" name="duration" required>
+                            <select class="font-text" name="duration" required toolparamdescription="Duración estimada del trabajo. Preguntar a la persona si no la dijo.">
                                 <option value="" selected disabled hidden>Seleccionar duración...</option>
 
                                 <optgroup label="Horas">
@@ -98,7 +99,7 @@
 
                         <div class="form-section">
                             <h5 class="font-text">Detalles Adicionales (Opcional)</h5>
-                            <textarea class="font-text" name="extradetails" maxlength="256" autocomplete="off" placeholder="Escribe datos adicionales a la consulta aqui..."></textarea>
+                            <textarea class="font-text" name="extradetails" maxlength="256" autocomplete="off" placeholder="Escribe datos adicionales a la consulta aqui..." toolparamdescription="Opcional. Fecha, lugar u otros detalles útiles, hasta 256 caracteres."></textarea>
                         </div>
 
                         <div class="cf-turnstile" data-sitekey="0x4AAAAAAHBigKpQg47omnJ7" data-theme="auto"></div>
