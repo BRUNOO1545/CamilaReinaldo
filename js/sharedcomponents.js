@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (nav) {
         nav.innerHTML = `
-            <img src="/content/img/title.png" style="width: auto; height: 52px; margin-left: 12px; clip-path: polygon(3% 22%, 6% 6%, 100% 0, 100% 100%, 13% 100%, 3% 80%);">
+            <img src="/content/img/title.png" style="width: auto; height: 52px; margin-left: 12px; clip-path: polygon(3% 22%, 6% 6%, 100% 0, 100% 100%, 13% 100%, 3% 80%);" alt="Nav logo">
             
             <!-- <h1 class="nav-menu-name font-name" onclick="window.location.href = '/index.html'">Camila Reinaldo</h1> -->
 
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </ul>
 
             <button class="nav-menu-hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
-                <img src="/content/img/ui_hamburger.svg" alt="">
+                <img src="/content/img/ui_hamburger.svg" alt="Menu icon">
             </button>
         `;
     }
@@ -52,8 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
             
             <div class="footer-container">
-                <img src="/content/img/title.png" style="width: auto; height: 72px; ">
-                <img src="/content/img/FADU_UBA_logo.png" width="320px" style="filter: invert(1);">
+                <img src="/content/img/title.png" style="width: auto; height: 72px;" alt="Footer logo">
+                <img src="/content/img/FADU_UBA_logo.png" width="320px" style="filter: invert(1);" alt="Footer FADU-UBA logo">
                 <h1 class="font-text" style="color: #fff;">Diseño de imagen y sonido</h1>
 
                 <h1 class="footer-slogan font-slogan" id="sloganButton">Soli Deo Gloria</h1>
