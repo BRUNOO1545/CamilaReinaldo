@@ -6,11 +6,20 @@ document.addEventListener('DOMContentLoaded', () => {
  
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
+
+            let respondMCP = () => {};
+
+            if (e.agentInvoked) {
+                e.respondWith(new Promise(resolve => respondMCP = resolve));
+            }
  
             const formData = new FormData(form);
  
             if (!formData.get('cf-turnstile-response')) {
-                alert('Espere a que termine la verificación y pruebe de nuevo.');
+                const advice = 'Espere a que termine la verificación y pruebe de nuevo.';
+
+                respondMCP(advice);
+                if (!e.agentInvoked) alert(advice);
                 return;
             }
  
@@ -28,9 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
  
                 if (whatsappWindow) whatsappWindow.location.href = url;
                 else window.location.href = url;
+
+                respondMCP('Se abrió WhatsApp. Falta que la persona envíe el mensaje.');
             } catch (error) {
                 console.error(error);
                 whatsappWindow?.close();
+                
+                respondMCP('No se pudo preparar la consulta.');
             } finally {
                 window.turnstile?.reset();
                 if (submitButton) submitButton.disabled = false;
