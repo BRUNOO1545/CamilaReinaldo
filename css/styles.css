@@ -1442,7 +1442,7 @@ body {
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
-    margin: 88px 16px 16px; /* room for the fixed nav */
+    margin: 88px 16px 16px;
 }
 
 .gallery-filters button,
