@@ -4,6 +4,9 @@ const galleryFilters = document.querySelector('#galleryFilters');
 const galleryFrame = document.querySelector('#galleryFrame');
 const galleryLoadMoreButton = document.querySelector('#galleryLoadMore');
 const smallScreen = matchMedia('(max-width: 700px)');
+const loadingContainer = document.getElementById('loadingContainer');
+const loadingSpinner = document.getElementById('loadingSpinner');
+const loadingText = document.getElementById('loadingText');
 
 let photos = [], list = [], columns = [], visible = 0;
 
@@ -55,6 +58,8 @@ function filterCategory(category) {
 }
 
 function createButtons() {
+    if (loadingContainer) loadingContainer.remove();
+
     for (const category of ['todo', ...new Set(photos.map(f => f.category))]) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -78,9 +83,13 @@ try {
 
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     photos = await response.json();
+
     createButtons();
     filterCategory('todo');
 } catch (error) {
     console.error(error);
-    galleryFrame.textContent = 'No se pudo cargar la galería.';
+    loadingSpinner.src = '/content/img/ui_photo_error.svg';
+    loadingSpinner.alt = 'error';
+    loadingSpinner.style.animation = "none";
+    loadingText.textContent = 'No se pudo cargar la galería.';
 }
