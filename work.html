@@ -10,7 +10,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600&family=Dancing+Script:wght@500&family=Montserrat:wght@500&family=Crimson+Text:ital,wght@1,600&&display=swap" rel="stylesheet">
         <script src="/js/sharedcomponents.js" defer></script>
-        <script src="/js/gallery.js" defer></script>
+        <script src="js/gallery.js" type="module"></script>
 
         <meta name="description" content="Galería de Camila Reinaldo: fotografía social, gastronómica, de productos, de artistas, de moda y trabajos audiovisuales.">
         <link rel="canonical" href="https://camilareinaldo.com/work.html">
@@ -31,7 +31,9 @@
         <div class="floating-button" id="floatingButton"></div>
 
         <main>
-            <br>
+            <div class="gallery-filters" id="galleryFilters"></div>
+            <div class="gallery-frame" id="galleryFrame"></div>
+            <button class="gallery-load-more font-text" id="galleryLoadMore" type="button" hidden>Ver más</button>
         </main>
         
         <footer class="main-footer" id="footer"></footer>

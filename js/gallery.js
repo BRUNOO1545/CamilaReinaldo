@@ -1,3 +1,86 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // code
+const SCROLL_VIEW = 12;
+const GALLERY_URL = 'https://galery.bruno-b4f.workers.dev/gallery.json';
+const galleryFilters = document.querySelector('#galleryFilters');
+const galleryFrame = document.querySelector('#galleryFrame');
+const galleryLoadMoreButton = document.querySelector('#galleryLoadMore');
+const smallScreen = matchMedia('(max-width: 700px)');
+
+let photos = [], list = [], columns = [], visible = 0;
+
+function createColums() {
+    const amount = smallScreen.matches ? 2 : 3;
+
+    columns = Array.from({ length: amount }, () => {
+        const element = document.createElement('div');
+        element.className = 'columns';
+
+        return {
+            element,
+            height: 0
+        };
+    });
+
+    galleryFrame.replaceChildren(...columns.map(c => c.element));
+}
+
+function addPhoto(photo) {
+    const col = columns.reduce((a, b) => (b.height < a.height ? b : a));
+    const image = new Image(photo.w, photo.h);
+    image.loading = 'lazy';
+    image.alt = `Fotografía de ${photo.category}`;
+    image.src = photo.src;
+
+    col.element.append(image);
+    col.height += photo.h / photo.w;
+}
+
+function loadMorePhotos() {
+    const scrollMax = list.slice(visible, visible + SCROLL_VIEW);
+    scrollMax.forEach(addPhoto);
+
+    visible += scrollMax.length;
+    galleryLoadMoreButton.hidden = visible >= list.length;
+}
+
+function filterCategory(category) {
+    list = category === 'todo' ? photos : photos.filter(f => f.category === category);
+    visible = 0;
+
+    createColums();
+    loadMorePhotos();
+
+    for (const b of galleryFilters.children) {
+        b.setAttribute('aria-pressed', b.dataset.category === category);
+    }
+}
+
+function createButtons() {
+    for (const category of ['todo', ...new Set(photos.map(f => f.category))]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'font-text';
+        button.textContent = category;
+        button.dataset.category = category;
+        button.addEventListener('click', () => filterCategory(category));
+        galleryFilters.append(button);
+    }
+}
+
+galleryLoadMoreButton.addEventListener('click', loadMorePhotos);
+
+smallScreen.addEventListener('change', () => {
+    createColums();
+    list.slice(0, visible).forEach(addPhoto);
 });
+
+try {
+    const response = await fetch(GALLERY_URL);
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    photos = await response.json();
+    createButtons();
+    filterCategory('todo');
+} catch (error) {
+    console.error(error);
+    galleryFrame.textContent = 'No se pudo cargar la galería.';
+}

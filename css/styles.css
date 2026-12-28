@@ -1410,3 +1410,56 @@ body {
     color: var(--color-text-slogan);
     border-color: var(--color-text-slogan);
 }
+
+/* #region Gallery */
+
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 88px 16px 16px; /* room for the fixed nav */
+}
+
+.gallery-filters button,
+.gallery-load-more {
+    padding: 6px 16px;
+    color: inherit;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid currentColor;
+    cursor: pointer;
+}
+
+.gallery-filters button[aria-pressed="true"] {
+    color: #FFF;
+    background: #000;
+}
+
+.gallery-frame {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+}
+
+.gallery-frame .columns {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.gallery-frame .columns img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.gallery-load-more:not([hidden]) {
+    display: block;
+    margin: 24px auto;
+}
+
+/* #endregion */
