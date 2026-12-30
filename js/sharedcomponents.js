@@ -43,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     //#endregion
 
     //#region Footer
+    const galleryURL = '/work.html';
 
     if (footer) {
         footer.innerHTML = `
@@ -74,14 +75,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="footer-container">
                     <h1 class="font-text" style="color: #fff;">Servicios</h1>
                 
-                    <a href="" class="font-text">Social</a>
-                    <a href="" class="font-text">Gastronomia</a>
-                    <a href="" class="font-text">Productos</a>
-                    <a href="" class="font-text">Artistas</a>
-                    <a href="" class="font-text">Moda</a>
-                    <a href="" class="font-text">Fine Art</a>
-                    <a href="" class="font-text">Audiovisual</a>
-                    <a href="" class="font-text">Backstage</a>
+                    <a href="${galleryURL}?filter=social" class="font-text">Social</a>
+                    <a href="${galleryURL}?filter=gastronomia" class="font-text">Gastronomia</a>
+                    <a href="${galleryURL}?filter=productos" class="font-text">Productos</a>
+                    <a href="${galleryURL}?filter=artistas" class="font-text">Artistas</a>
+                    <a href="${galleryURL}?filter=moda" class="font-text">Moda</a>
+                    <a href="${galleryURL}?filter=fine%20art" class="font-text">Fine Art</a>
+                    <a href="${galleryURL}?filter=audiovisual" class="font-text">Audiovisual</a>
+                    <a href="${galleryURL}?filter=backstage" class="font-text">Backstage</a>
                 </div>
 
                 <div class="footer-container">

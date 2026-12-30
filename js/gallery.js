@@ -1,5 +1,6 @@
 const SCROLL_VIEW = 12;
 const GALLERY_URL = 'https://galery.bruno-b4f.workers.dev/gallery.json';
+
 const galleryFilters = document.querySelector('#galleryFilters');
 const galleryFrame = document.querySelector('#galleryFrame');
 const galleryLoadMoreButton = document.querySelector('#galleryLoadMore');
@@ -55,6 +56,17 @@ function filterCategory(category) {
     for (const b of galleryFilters.children) {
         b.setAttribute('aria-pressed', b.dataset.category === category);
     }
+
+    const currentURL = new URL(location.href);
+
+    if (category === 'todo') {
+        currentURL.searchParams.delete('filter');
+    }
+    else {
+        currentURL.searchParams.set('filter', category);
+    }
+
+    history.replaceState(null, '', currentURL);
 }
 
 function createButtons() {
@@ -85,7 +97,10 @@ try {
     photos = await response.json();
 
     createButtons();
-    filterCategory('todo');
+
+    const urlFilter = new URLSearchParams(location.search).get('filter');
+    const filterExists = photos.some(f => f.category === urlFilter);
+    filterCategory(filterExists ? urlFilter : 'todo');
 } catch (error) {
     console.error(error);
     loadingSpinner.src = '/content/img/ui_photo_error.svg';
