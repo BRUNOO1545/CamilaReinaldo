@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (footer) {
         footer.innerHTML = `
             <div class="footer-slogan-secret hidden" aria-hidden="true" inert>
-                <img src="/content/img/apple.gif" id="secretAppleLogo">
+                <img id="secretAppleLogo" alt="">
                 <h2 class="font-intro">Juan 3:16</h2>
             </div>
             
@@ -103,15 +103,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         secretButton.addEventListener('click', () => {
             if (secretActivated) return;
-
-            secretApple.classList.remove('hidden');
             secretActivated = true;
-            secretAppleImg.src = `/content/img/apple.gif`;
 
-            setTimeout(() => {
-                secretApple.classList.add('hidden');
-                secretActivated = false;
-            }, 2000);
+            secretAppleImg.onload = () => {
+                secretApple.classList.remove('hidden');
+                setTimeout(() => {
+                    secretApple.classList.add('hidden');
+                    secretActivated = false;
+                }, 2000);
+            };
+            secretAppleImg.onerror = () => { secretActivated = false; };
+            secretAppleImg.src = '/content/img/apple.gif';
         });
     }
 
