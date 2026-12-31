@@ -92,6 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <a href="${baseURL}#about-me" class="font-text">Sobre Mí</a>
                     <a href="/contact.html" class="font-text">Contacto</a>
                     <a href="/content/pdf/CV_Camila_Reinaldo_Harvard.pdf" target="_blank" rel="noopener" class="font-text">Curriculum Vitae</a>
+                    <a href="/contact.html#faq" class="font-text">Preguntas frecuentes</a>
                     <a href="" class="font-text">Politica de privacidad</a>
                 </div>
             </div>

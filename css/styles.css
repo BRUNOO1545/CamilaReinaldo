@@ -1098,7 +1098,7 @@ body {
     max-width: 800px;
     margin: 0 auto 24px;
     color: var(--color-text);
-    font-size: 2rem;
+    font-size: 1.1rem;
 }
 
 .faq details {
@@ -1162,6 +1162,7 @@ body {
     max-width: 56ch;
     color: var(--color-text-subtitle);
     line-height: 1.7;
+    font-size: 0.95rem;
 }
 
 /* footer */
