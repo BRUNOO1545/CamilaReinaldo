@@ -998,17 +998,18 @@ body {
     pointer-events: none;
 }
 
-.container-buttonpad h1 {
+.container-buttonpad h2 {
     color: #000;
     letter-spacing: 2px;
     font-size: 2rem;
     margin-bottom: 8px;
 }
 
-.container-buttonpad h2 {
+.container-buttonpad h3 {
     color: #000;
     font-size: 1rem;
     margin-bottom: 12px;
+    font-size: 1.1rem;
 }
 
 .container-buttonpad a {
@@ -1096,11 +1097,11 @@ body {
     background-color: var(--color-background-container);
 }
 
-.faq > h1 {
+.faq > h2 {
     max-width: 800px;
     margin: 0 auto 24px;
     color: var(--color-text);
-    font-size: 1.1rem;
+    font-size: 2rem;
 }
 
 .faq details {
@@ -1201,7 +1202,7 @@ body {
     align-items: flex-start;
 }
 
-.footer-container h1 {
+.footer-container h2 {
     margin-top: 6px;
     margin-bottom: 6px;
     font-size: 1.2rem;
@@ -1254,7 +1255,7 @@ body {
     filter: drop-shadow(0 0 1rem var(--color-text-slogan));
 }
 
-.footer-slogan-secret h1 {
+.footer-slogan-secret h2 {
     font-size: clamp(1.5rem, 4vw + 1rem, 3.5rem);
     color: var(--color-text-slogan);
     filter: drop-shadow(0 0 0.2rem var(--color-text-slogan));

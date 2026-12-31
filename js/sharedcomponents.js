@@ -13,8 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
         nav.innerHTML = `
             <img src="/content/img/title.png" style="width: auto; height: 52px; margin-left: 12px; clip-path: polygon(3% 22%, 6% 6%, 100% 0, 100% 100%, 13% 100%, 3% 80%);" alt="Nav logo">
             
-            <!-- <h1 class="nav-menu-name font-name" onclick="window.location.href = '/index.html'">Camila Reinaldo</h1> -->
-
             <ul class="nav-menu-container font-text">
                 <li><a href="${baseURL}#home">INICIO</a></li>
                 <li><a href="/about.html">SOBRE MI</a></li>
@@ -49,20 +47,20 @@ document.addEventListener("DOMContentLoaded", () => {
         footer.innerHTML = `
             <div class="footer-slogan-secret hidden" aria-hidden="true" inert>
                 <img src="/content/img/apple.gif" id="secretAppleLogo">
-                <h1 class="font-intro">Juan 3:16</h1>
+                <h2 class="font-intro">Juan 3:16</h2>
             </div>
             
             <div class="footer-container">
                 <img src="/content/img/title.png" style="width: auto; height: 72px;" alt="Footer logo">
                 <img src="/content/img/FADU_UBA_logo.png" width="320px" style="filter: invert(1);" alt="Footer FADU-UBA logo">
-                <h1 class="font-text" style="color: #fff;">Diseño de imagen y sonido</h1>
+                <h2 class="font-text" style="color: #fff;">Diseño de imagen y sonido</h2>
 
-                <h1 class="footer-slogan font-slogan" id="sloganButton">Soli Deo Gloria</h1>
+                <h2 class="footer-slogan font-slogan" id="sloganButton">Soli Deo Gloria</h2>
             </div>
 
             <div class="footer-options">
                 <div class="footer-container">
-                    <h1 class="font-text" style="color: #fff;">Contacto y redes</h1>
+                    <h2 class="font-text" style="color: #fff;">Contacto y redes</h2>
                 
                     <a href="https://www.linkedin.com/in/camila-celeste-reinaldo/" class="font-text" target="_blank">LinkedIn</a>
                     <a href="/contact.html" class="font-text">WhatsApp</a>
@@ -73,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <div class="footer-container">
-                    <h1 class="font-text" style="color: #fff;">Servicios</h1>
+                    <h2 class="font-text" style="color: #fff;">Servicios</h2>
                 
                     <a href="${galleryURL}?filter=social" class="font-text">Social</a>
                     <a href="${galleryURL}?filter=gastronomia" class="font-text">Gastronomia</a>
@@ -86,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <div class="footer-container">
-                    <h1 class="font-text" style="color: #fff;">Más</h1>
+                    <h2 class="font-text" style="color: #fff;">Más</h2>
                 
                     <a href="/work.html" class="font-text">Galeria</a>
                     <a href="${baseURL}#about-me" class="font-text">Sobre Mí</a>
