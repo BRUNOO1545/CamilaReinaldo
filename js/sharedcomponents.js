@@ -15,9 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
             
             <!-- <h1 class="nav-menu-name font-name" onclick="window.location.href = '/index.html'">Camila Reinaldo</h1> -->
 
-            <ul class="nav-menu-container font-text-alt">
+            <ul class="nav-menu-container font-text">
                 <li><a href="${baseURL}#home">INICIO</a></li>
-                <li><a href="${baseURL}#about-me">SOBRE MI</a></li>
+                <li><a href="/about.html">SOBRE MI</a></li>
                 <li><a href="/work.html">GALERIA</a></li>
                 <li><a href="/contact.html">CONTACTO</a></li>
             </ul>
