@@ -3,6 +3,7 @@
     padding: 0;
     scroll-behavior: smooth;
     scroll-margin-top: 64px;
+    -webkit-user-select: none;
     user-select: none;
 }
 
@@ -1479,10 +1480,57 @@ footer {
 
 .gallery-filters {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.gallery-filters-bar {
+    position: relative;
     margin: 88px 16px 16px;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--color-text);
+    background: var(--color-background-nav);
+    border: 2px solid var(--color-background);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.gallery-arrow.left {
+    left: -8px;
+}
+
+.gallery-arrow.right {
+    right: -8px;
+}
+
+.gallery-arrow img {
+    position: absolute;
+    top: 3px;
+    width: 24px;
+    height: auto;
+}
+
+.gallery-arrow.left img {
+    left: 2px;
+}
+
+.gallery-arrow.right img {
+    right: 2px;
 }
 
 .gallery-filters button,
@@ -1491,6 +1539,7 @@ footer {
     color: inherit;
     border-radius: 6px;
     text-transform: uppercase;
+    text-wrap: nowrap;
     background: transparent;
     border: 1px solid currentColor;
     cursor: pointer;

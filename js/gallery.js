@@ -3,6 +3,8 @@ const GALLERY_URL = 'https://galery.bruno-b4f.workers.dev/gallery.json';
 
 const galleryFilters = document.querySelector('#galleryFilters');
 const galleryFrame = document.querySelector('#galleryFrame');
+const filtersPrev = document.querySelector('#filtersPrev');
+const filtersNext = document.querySelector('#filtersNext');
 const galleryLoadMoreButton = document.querySelector('#galleryLoadMore');
 const smallScreen = matchMedia('(max-width: 700px)');
 const loadingContainer = document.getElementById('loadingContainer');
@@ -46,6 +48,26 @@ function loadMorePhotos() {
     galleryLoadMoreButton.hidden = visible >= list.length;
 }
 
+//#region Filter arrows
+
+function updateArrows() {
+    const maxScroll = galleryFilters.scrollWidth - galleryFilters.clientWidth;
+
+    filtersPrev.hidden = galleryFilters.scrollLeft <= 1;
+    filtersNext.hidden = galleryFilters.scrollLeft >= maxScroll - 1;
+}
+
+function moveFilters(direction) {
+    galleryFilters.scrollBy({ left: direction * galleryFilters.clientWidth * 0.7, behavior: 'smooth' });
+}
+
+function centerFilter(button) {
+    const left = button.offsetLeft - (galleryFilters.clientWidth - button.offsetWidth) / 2;
+    galleryFilters.scrollTo({ left, behavior: 'smooth' });
+}
+
+//#endregion
+
 function filterCategory(category) {
     list = category === 'todo' ? photos : photos.filter(f => f.category === category);
     visible = 0;
@@ -55,6 +77,7 @@ function filterCategory(category) {
 
     for (const b of galleryFilters.children) {
         b.setAttribute('aria-pressed', b.dataset.category === category);
+        if (b.dataset.category === category) centerFilter(b);
     }
 
     const currentURL = new URL(location.href);
@@ -81,9 +104,16 @@ function createButtons() {
         button.addEventListener('click', () => filterCategory(category));
         galleryFilters.append(button);
     }
+
+    updateArrows();
 }
 
 galleryLoadMoreButton.addEventListener('click', loadMorePhotos);
+filtersPrev.addEventListener('click', () => moveFilters(-1));
+filtersNext.addEventListener('click', () => moveFilters(1));
+galleryFilters.addEventListener('scroll', updateArrows, { passive: true });
+new ResizeObserver(updateArrows).observe(galleryFilters);
+document.fonts.ready.then(updateArrows);
 
 smallScreen.addEventListener('change', () => {
     createColums();
