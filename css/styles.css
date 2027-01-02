@@ -8,10 +8,11 @@
 
 :root {
     --color-text: #FFF;
-    --color-text-slogan: #e1b400; /* #c59c00*/
+    --color-text-slogan: #e1b400;
     --color-text-slogan-alt: #bf333c;
     --color-text-shadow: #000000;
     --color-text-subtitle: #959595;
+    --color-horizontal-ruler: #171717;
     --color-background: #faebd7;
     --color-background-alt: #111154;
     --color-background-nav: #000000;
@@ -398,9 +399,10 @@ body {
     top: 0;
     position: fixed;
     z-index: 99999;
-    margin: 8px;
+    /* margin: 8px;
     border-radius: 24px;
-    width: calc(100% - 16px);
+    width: calc(100% - 0px); */
+    width: 100%;
     height: 64px;
     background-color: var(--color-background-nav);
     display: flex;
@@ -1169,16 +1171,22 @@ body {
 }
 
 /* footer */
-.main-footer {
+footer {
     width: 100%;
     min-height: 380px;
     height: auto;
     background-color: var(--color-background-footer);
     padding-top: 24px;
+}
+
+.footer-main-container {
+    width: 100%;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-start;
+    justify-content: space-around;
+    padding-bottom: 24px;
 }
 
 .footer-name {
@@ -1274,6 +1282,31 @@ body {
 
 .footer-icon img:hover {
     scale: 1.1;
+}
+
+.footer-additional {
+    --width: 12%;
+    width: calc(100% - var(--width));
+    margin: 0 calc(var(--width) / 2);
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    border-style: solid;
+    border-color: var(--color-horizontal-ruler);
+    border-width: 1px 0 0 0;
+}
+
+.footer-additional h2 {
+    padding: 12px 24px;
+    color: var(--color-text-subtitle);
+    font-size: 1rem;
+}
+
+.footer-additional h2 a {
+    text-decoration: none;
+    color: var(--color-text-subtitle);
 }
 
 /* Contact Form */
