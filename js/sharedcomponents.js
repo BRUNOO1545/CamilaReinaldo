@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
             
             <div class="footer-additional">
-                <h2 class="font-text">Camila Reinaldo 2026</h2>
+                <h2 class="font-text">Camila Reinaldo 2027</h2>
                 <h2 class="font-text">Developed by <a href="https://github.com/BRUNOO1545/" target="_blank">Bruno Suarez</a></h2>
             </div>
         `;
